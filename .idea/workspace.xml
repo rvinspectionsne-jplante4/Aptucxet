@@ -4,9 +4,7 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="88903681-870d-454a-aa65-302719fcf7e3" name="Changes" comment="intial push">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-    </list>
+    <list default="true" id="88903681-870d-454a-aa65-302719fcf7e3" name="Changes" comment="intial push" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -204,6 +202,7 @@
       <workItem from="1797471484906" duration="44000" />
       <workItem from="1797472844173" duration="536000" />
       <workItem from="1797473434834" duration="25000" />
+      <workItem from="1797473693871" duration="255000" />
     </task>
     <task id="LOCAL-00001" summary="intial push">
       <option name="closed" value="true" />
