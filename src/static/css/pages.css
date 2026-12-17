@@ -175,8 +175,9 @@ body.active .wrapper .main-content {
     height: auto;
 }
 .banner-text {
+    font-family: Roboto, serif;
     position: absolute;
     top: 30%;
-    color: forestgreen;
+    color: #2c6423;
     padding: 20px;
 }
