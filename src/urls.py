@@ -1,3 +1,4 @@
+
 from django.urls import path
 from . import views
 
@@ -7,4 +8,5 @@ urlpatterns = [
     path('blog/', views.blog, name='blog'),
     path('contact/', views.contact, name='contact'),
     path('submission/', views.submission, name='submissiom'),
+    path('success/', views.success, name='success'),
 ]

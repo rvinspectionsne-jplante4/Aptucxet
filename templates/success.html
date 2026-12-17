@@ -1,0 +1,25 @@
+{%  extends 'base.html' %}
+{%  load static %}
+
+{% block title %}
+    Success
+{% endblock %}
+
+{%  block content %}
+    <div class="container">
+        <div class="row justify-content-center">
+            <h2>Success!</h2>
+            <hr class="mt-0 mb-2 title-line">
+            {% if from == 'contact' %}
+                <p>Thanks for reaching out.<br>
+                    We will review your query and get back to you.</p>
+            {% elif from == 'submission' %}
+                <p>Thanks for your submission<br>
+                    The post will be reviewed and we will contact you with any questions.</p>
+            {% else %}
+                <h2>Testing Only - no path to this.</h2>
+            {% endif %}
+                <img src="{% static 'images/sign.jpg' %}" alt=""  height="640" width="480">
+        </div>
+    </div>
+{% endblock %}

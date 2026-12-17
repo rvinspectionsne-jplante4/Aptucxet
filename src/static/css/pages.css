@@ -1,0 +1,182 @@
+/* google fonts - Roboto */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+/* CSS Reset */
+* {
+    list-style: none;
+    text-decoration: none;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Roboto, serif;
+}
+
+/* default font size */
+:root {
+    --PAGE_FONT_SIZE: clamp(.5em, 1rem, 3vw);
+}
+.title-line {
+    background-color: rgb(20 74 50 / 0.65);
+    height: 2px;
+}
+.blue-text {
+    text-align: center;
+    font-style: normal;
+    font-family: Roboto, serif;
+    font-size: clamp(1rem, 3vw, 2.5rem);
+    color: #8b5ec2;
+}
+
+.main-title {
+    text-align: center;
+    color: rgb(20 74 50 / 0.65);
+    text-shadow: 2px 2px 6px rgb(211 244 4 / 0.72);
+    font-size: clamp(1rem, 3vw, 2rem);
+}
+.blog-title {
+    text-align: center;
+    font-size: clamp(1rem, 3vw, 2.5rem);
+    color: dodgerblue;
+    font-style: italic;
+}
+.home-back {
+  opacity: 0.2;
+}
+.col-head {
+    font-size: clamp(1rem, 2vw, 1.5rem);
+    color: rgb(19 128 0 / 0.4);
+}
+.col_contents {
+    font-family: "Droid Sans Mono", serif;
+    font-size: 16px;
+    color: rgb(178 40 40 / 0.67);
+}
+
+.col1_contents {
+    font-size: clamp(1rem, 2vw, 1rem);
+    color: black;
+}
+/* contact page text styles */
+.contact-text-font {
+    font-style: normal;
+    font-family: Roboto, serif;
+}
+.contact-text-3 {
+    font-size: var(--PAGE_FONT_SIZE);
+    color: rgb(13 70 111 / 0.64);
+}
+.contact-button {
+    border-radius: 10px;
+    border: 3em black;
+}
+/* success page text styles */
+.success-font {
+    font-size: var(--PAGE_FONT_SIZE);
+    color: #a30d0d;
+    font-style: oblique;
+    font-family: Roboto, serif;
+}
+body {
+    background: #f5f6fa;
+}
+.wrapper .sidebar {
+    background: rgb(5,68,104);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 200px;
+    height: 100%;
+    padding: 20px 0;
+    transition: all 0.5s ease;
+}
+.wrapper .sidebar .profile {
+    margin-bottom: 30px;
+    text-align: center;
+}
+.wrapper .sidebar .profile img {
+    display: block;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin: 0 auto;
+}
+.wrapper .sidebar .profile {
+    color: white;
+    margin: 10px 5px;
+}
+.wrapper .sidebar .profile h3 {
+    font-size: 18px;
+}
+
+.wrapper .sidebar ul li a {
+    display: block;
+    padding: 13px 30px;
+    border-bottom: 1px solid #10558d;
+    color: rgb(241,237,237);
+    font-size: 16px;
+    position: relative;
+    font-family: Roboto, serif;
+}
+.wrapper .sidebar ul li a .icon {
+    color: #dee5ec;
+    width: 30px;
+    display: inline-block;
+}
+.wrapper .sidebar ul li a:hover,
+.wrapper .sidebar ul li a.active {
+    color: #0c7db1;
+    background: white;
+    border-right: 2px solid rgb(5,68,104);
+}
+.wrapper .sidebar ul li a:hover .icon,
+.wrapper .sidebar ul li a.active .icon {
+    color: #0c7db1;
+}
+.wrapper .sidebar ul li a:hover::before,
+.wrapper .sidebar ul li a.active::before {
+    display: block;
+}
+.wrapper .section {
+    width: calc(100% - 225px);
+    margin-left: 225px;
+    transition: all 0.5s ease;
+}
+.wrapper .section .top_navbar {
+    background-color: rgb(7,105,185);
+    height: 50px;
+    display: flex;
+    flex-grow: 1;
+    align-items: center;
+    padding: 0 30px;
+    z-index: auto;
+}
+.wrapper .section .top_navbar .hamburger a {
+    font-size: 28px;
+    color: #f4fbff;
+}
+.wrapper .section .top_navbar .hamburger a:hover {
+    color: #a3ecff;
+}
+body.active .wrapper .sidebar {
+   left: -225px;
+}
+body.active .wrapper .section {
+    margin-left: 0%;
+}
+body.active .wrapper .main-content {
+    margin-left: 0%;
+}
+
+.banner-card {
+    position: relative;
+}
+.banner-card img {
+    max-width: 100%;
+    height: auto;
+}
+.banner-text {
+    position: absolute;
+    top: 30%;
+    color: forestgreen;
+    padding: 20px;
+}

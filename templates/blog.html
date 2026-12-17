@@ -1,10 +1,40 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Blog</title>
-</head>
-<body>
-<h2>Blog Page</h2>
-</body>
-</html>
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+    Aptucxet Blog
+{% endblock %}
+
+{% block content %}
+
+    <div class="row justify-content-center">
+        <h2 class="blue-text">Stories</h2>
+        <hr class="mt-0 mb-2 title-line">
+        <div class="container">
+            {% for items in ls %}
+                {% if items.blog_approved %}
+                    <p class="blog-title">{{ items.blog_title }}</p>
+                    <div class="row">
+                        <div class="col-md-4 col-head">
+                            <p>Submitted By</p>
+                            <p class="col1_contents">{{ items.blog_author }}</p>
+                            <p class="col1_contents">Unit: {{ items.blog_unit }}</p>
+                        </div>
+                        <div class="col-md-4 col-head">
+                            <p>Story</p>
+                            <p class="col_contents">{{ items.blog_content }}</p>
+                        </div>
+                        {% if items.blog_image %}
+                            <div class="col-md-4 col-head">
+                                <p>Image</p>
+                                <img src="{{ items.blog_image.url }}" alt="Item Image"
+                                     width="75%" height="60%">
+                            </div>
+                        {% endif %}
+                    </div>
+                    <hr class="mt-2 mb-4 title-line">
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}

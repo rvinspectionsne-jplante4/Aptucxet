@@ -1,10 +1,58 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Submission</title>
-</head>
-<body>
-<h2>Submission Page</h2>
-</body>
-</html>
+{%  extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+    Aptucxet Blog Submission
+{% endblock %}
+
+{%  block content %}
+    <h3 class="blog-title">Submit a Story</h3>
+    <hr class="mt-1 mb--">
+    <div class="text-center">
+        <p class="contact-text-3 contact-text-font">
+            Use this form to post a story to the Aptucxet blog page
+       </p>
+    </div>
+    <hr class="mt-1 mb-0">
+
+    <form method="POST" action="/submission/" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="row">
+            <div class="col-6 mt-4 mb-4 contact-text-3">
+                Title:
+                {{ form.title }}
+            </div>
+            <div class="col-6 mt-4 mb-4 contact-text-3">
+                Author:
+                {{ form.author }}
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mt-4 mb-4 contact-text-3">
+                Unit:
+                {{ form.unit }}
+            </div>
+            <div class="col-6 mt-2 mb-2 contact-text-3">
+                Email :
+                {{ form.email }}
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mt-2 mb-2 contact-text-3">
+                Content:
+                {{ form.content }}
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mt-2 mb-2 contact-text-3">
+                <label for="image-upload">Choose an image from your computer:</label>
+                {{ form.image }}
+            </div>
+        </div>
+        <div class="text-center">
+            <button type="submit" name="save-submission"
+                    class="mb-4 btn btn-primary btn-lg shadow-lg contact-button">Submit
+            </button>
+        </div>
+    </form>
+{% endblock %}
