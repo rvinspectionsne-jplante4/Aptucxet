@@ -28,7 +28,11 @@
                                 <p>Image</p>
                                 <img src="{{ items.blog_image.url }}" alt="Item Image"
                                      width="75%" height="60%">
-                                <p class="blog-text-hint">To get the image, select and "Save image as..."</p>
+                                <p></p>
+                                <button class="show-image-button"
+                                        onclick="window.open('{{ items.blog_image.url }}', '_blank', 'noopener')">
+                                    Show Image
+                                </button>
                             </div>
                         {% endif %}
                     </div>
@@ -37,4 +41,5 @@
             {% endfor %}
         </div>
     </div>
+
 {% endblock %}

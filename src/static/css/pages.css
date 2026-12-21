@@ -39,6 +39,12 @@
     color: #9605a0;
     font-style: italic;
 }
+.show-image-button {
+    text-align: center;
+    font-size: 12px;
+    border-radius: 15%;
+    color: #111
+}
 .home-back {
   opacity: 0.2;
 }
