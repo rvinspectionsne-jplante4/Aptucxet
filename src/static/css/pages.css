@@ -62,8 +62,7 @@
 }
 /* contact page text styles */
 .contact-text-font {
-    font-style: normal;
-    font-family: Roboto, serif;
+    font-family: "Droid Sans Mono", serif;
     font-size: clamp(2rem, 3.5vw, 2.5rem);
 }
 .contact-text-3 {
@@ -180,7 +179,7 @@ body.active .wrapper .main-content {
     margin-inline: auto;
     max-width: 100%;
     height: auto;
-
+    object-fit: cover;
 }
 .banner-text {
     font-family: Roboto, serif;
