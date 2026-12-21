@@ -64,6 +64,7 @@
 .contact-text-font {
     font-style: normal;
     font-family: Roboto, serif;
+    font-size: clamp(2rem, 3.5vw, 2.5rem);
 }
 .contact-text-3 {
     font-size: var(--PAGE_FONT_SIZE);
@@ -175,8 +176,11 @@ body.active .wrapper .main-content {
     position: relative;
 }
 .banner-card img {
+    display: block;
+    margin-inline: auto;
     max-width: 100%;
     height: auto;
+
 }
 .banner-text {
     font-family: Roboto, serif;
