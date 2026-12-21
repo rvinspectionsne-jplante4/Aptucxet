@@ -11,8 +11,7 @@ from .forms import ContactForm
 
 def home(request):
     current_user = "Jerry Plante"
-    return render(request, "home.html",
-                  {"gradient1": "#5798c9ad", "gradient2": "#3b41f521"})
+    return render(request, "home.html")
 
 def blog(request):
     ls = BlogEntries.objects.all()
@@ -54,10 +53,9 @@ def submission(request):
             title = form.cleaned_data['title']
             author = form.cleaned_data['author']
             address = form.cleaned_data['email']
-            unit = form.cleaned_data['unit']
             content = form.cleaned_data['content']
             image = form.cleaned_data['image']
-            long = f"Title - {title}\nAuthor - {author}\nEmail - {address}\nUnit - {unit}\n"
+            long = f"Title - {title}\nAuthor - {author}\nEmail - {address}\n"
             print(long)
             send_mail('New Aptucxet Blog Entry ' + title,
                        long,
@@ -68,7 +66,6 @@ def submission(request):
             #create a record in the ContactsModel db
             c = BlogEntries.objects.create(blog_title=title,
                             blog_author=author,
-                            blog_unit=unit,
                             blog_email=address,
                             blog_content=content,
                             blog_image=image,

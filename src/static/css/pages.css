@@ -30,13 +30,13 @@
 .main-title {
     text-align: center;
     color: rgb(20 74 50 / 0.65);
-    text-shadow: 2px 2px 6px rgb(211 244 4 / 0.72);
+/*    text-shadow: 2px 2px 6px rgb(2 20 12 / 0.65);*/
     font-size: clamp(1rem, 3vw, 2rem);
 }
 .blog-title {
     text-align: center;
     font-size: clamp(1rem, 3vw, 2.5rem);
-    color: dodgerblue;
+    color: #9605a0;
     font-style: italic;
 }
 .home-back {
@@ -48,13 +48,17 @@
 }
 .col_contents {
     font-family: "Droid Sans Mono", serif;
-    font-size: 16px;
-    color: rgb(178 40 40 / 0.67);
+    font-size: clamp(.8rem, 3vw, 1.5rem);
+    color: rgb(47 89 114 / 0.67);
 }
 
 .col1_contents {
     font-size: clamp(1rem, 2vw, 1rem);
     color: black;
+}
+.blog-text-hint {
+    font-size: 12px;
+    color: dimgrey;
 }
 /* contact page text styles */
 .contact-text-font {
@@ -180,4 +184,5 @@ body.active .wrapper .main-content {
     top: 30%;
     color: #2c6423;
     padding: 20px;
+    font-size: clamp(1em, 3vw, 1.5rem);
 }

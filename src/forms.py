@@ -7,9 +7,6 @@ class BlogForm(forms.Form):
     author = forms.CharField(label='Author', max_length=50,
                 widget=forms.Textarea(
                     attrs={ 'class':'contact-textarea', 'cols': 20, 'rows':1}))
-    unit = forms.CharField(label='Unit', max_length=3,
-                widget=forms.Textarea(
-                    attrs={ 'class':'contact-textarea', 'cols': 5, 'rows':1}))
     email = forms.EmailField(label='Email', max_length=50,
                 widget = forms.Textarea(
                     attrs={'class': 'contact-textarea', 'cols': 20, 'rows': 1}))
@@ -17,7 +14,7 @@ class BlogForm(forms.Form):
                 widget=forms.Textarea(
                     attrs={'class':'contact-textarea','rows': 10, 'cols': 50, }),
                     max_length=500)
-    image = forms.ImageField(label='Image',
+    image = forms.ImageField(label='Image', required=False,
                 widget=forms.ClearableFileInput(attrs={'class': 'form-control','rows':1,'cols':60}))
 
 class ContactForm(forms.Form):

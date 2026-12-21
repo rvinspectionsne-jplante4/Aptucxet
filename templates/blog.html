@@ -18,7 +18,6 @@
                         <div class="col-md-4 col-head">
                             <p>Submitted By</p>
                             <p class="col1_contents">{{ items.blog_author }}</p>
-                            <p class="col1_contents">Unit: {{ items.blog_unit }}</p>
                         </div>
                         <div class="col-md-4 col-head">
                             <p>Story</p>
@@ -29,10 +28,11 @@
                                 <p>Image</p>
                                 <img src="{{ items.blog_image.url }}" alt="Item Image"
                                      width="75%" height="60%">
+                                <p class="blog-text-hint">To get the image, select and "Save image as..."</p>
                             </div>
                         {% endif %}
                     </div>
-                    <hr class="mt-2 mb-4 title-line">
+                    <hr class="mt-4 mb-2 title-line">
                 {% endif %}
             {% endfor %}
         </div>
