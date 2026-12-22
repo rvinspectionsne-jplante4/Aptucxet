@@ -1,17 +1,69 @@
-import email
-from django.shortcuts import render
-from datetime import datetime, date
-from django.shortcuts import render
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.models import User
+from django.shortcuts import render, redirect
 from django.core.mail import send_mail
-from django.template.defaulttags import csrf_token
+from django.template.backends import django
 
 from .models import BlogEntries
-from .forms import BlogForm
+from .forms import BlogForm, UserRegisterForm
 from .forms import ContactForm
+from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
+from django.contrib.auth import login, authenticate
+from django.contrib import messages
 
+@login_required
 def home(request):
-    current_user = "Jerry Plante"
-    return render(request, "home.html")
+    current_user = request.user
+    return render(request, "home.html", { "User": current_user })
+
+def registerPage(request):
+    if request.method == 'POST':
+        form = UserRegisterForm(request.POST)
+        if form.is_valid():
+            form.save()
+            username = form.cleaned_data.get('username')
+            email = form.cleaned_data.get('email')
+            messages.success(request, f'Your account has been created ! You are now able to log in')
+            send_mail('New Aptucxet User ',
+                       username,
+                       email,
+                      ['rvinspectionsne@gmail.com'],
+                       fail_silently=False,
+                      )
+            return redirect('login')
+    else:
+        form = UserRegisterForm()
+
+    return render(request, 'registration/register.html', {'form': form, 'title':'register here'})
+
+def loginPage(request):
+    if request.method == "POST":
+        form = AuthenticationForm(data=request.POST)
+        if form.is_valid():
+            username = form.cleaned_data['username']
+            password = form.cleaned_data['password']
+            # Check if a user with the provided username exists
+            if not User.objects.filter(username=username).exists():
+                # Display an error message if the username does not exist
+                messages.error(request, 'Invalid Username')
+                return redirect('/login/')
+
+            user = authenticate(username=username, password=password)
+
+            if user is None:
+                # Display an error message if authentication fails (invalid password)
+                messages.error(request, "Invalid Password")
+                return redirect('/login/')
+            else:
+                login(request, user)
+                return redirect('/home/')
+
+        return render(request, 'registration/login.html')
+
+    else:
+        form = AuthenticationForm()
+
+    return render(request, "registration/login.html", {"form": form})
 
 def blog(request):
     ls = BlogEntries.objects.all()

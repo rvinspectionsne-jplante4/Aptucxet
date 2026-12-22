@@ -1,4 +1,6 @@
 {% load static %}
+{% load group_tags %}
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -48,9 +50,15 @@
                     <span class="icon"><i class="fa-regular fa-envelope"></i></span>
                     <span class="item">Contact</span>
                 </a></li>
-                <li><a href="/submission">
-                    <span class="icon"><i class="fa-regular fa-square-caret-up"></i></span>
-                    <span class="item">Submit</span>
+                {% if user.is_staff or request.user|has_group:"Residents"  %}
+                    <li><a href="/submission">
+                        <span class="icon"><i class="fa-regular fa-square-caret-up"></i></span>
+                        <span class="item">Submit</span>
+                    </a></li>
+                {% endif %}
+                <li><a href="/register">
+                    <span class="icon"><i class="fa-solid fa-user-lock"></i></span>
+                    <span class="item">Register</span>
                 </a></li>
             </ul>
         </div>
@@ -58,7 +66,8 @@
     <div class="section">
         <div class="top_navbar">
             <div class="hamburger">
-                <a href="#"><i class="fa-solid fa-bars"></i></a>
+                <a href="#"><i class="fa-solid fa-caret-left"></i></a>
+                <a href="#"><i class="fa-solid fa-caret-right"></i></a>
             </div>
         </div>
     </div>

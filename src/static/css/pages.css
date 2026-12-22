@@ -41,6 +41,7 @@
 }
 .show-image-button {
     text-align: center;
+    padding: 5px;
     font-size: 12px;
     border-radius: 15%;
     color: #111
