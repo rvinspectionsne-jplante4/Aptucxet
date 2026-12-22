@@ -69,12 +69,12 @@
 }
 /* contact page text styles */
 .contact-text-font {
-    font-family: "Droid Sans Mono", serif;
+    font-family: "Droid Sans Mono", "Roboto Medium", serif;
     font-size: clamp(2rem, 3.5vw, 2.5rem);
 }
 .contact-text-3 {
-    font-size: var(--PAGE_FONT_SIZE);
-    color: rgb(13 70 111 / 0.64);
+    font-size: clamp(.75rem, 2vw, 2rem);
+    color: rgb(6 41 64 / 0.64);
 }
 .contact-button {
     border-radius: 10px;
