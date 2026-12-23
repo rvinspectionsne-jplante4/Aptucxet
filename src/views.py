@@ -34,7 +34,8 @@ def registerPage(request):
     else:
         form = UserRegisterForm()
 
-    return render(request, 'registration/register.html', {'form': form, 'title':'register here'})
+    return render(request, 'registration/register.html',
+                  {"gradient1": "#a73bf526", "gradient2": "#3b85f50d",'form': form, 'title':'register here'})
 
 def loginPage(request):
     if request.method == "POST":
@@ -68,7 +69,7 @@ def loginPage(request):
 def blog(request):
     ls = BlogEntries.objects.all()
     return render(request, "blog.html",
-                  {"gradient1": "#a73bf5ba", "gradient2": "#a43bf51a", "ls": ls})
+                  {"gradient1": "#f9ee8e00", "gradient2": "#f9ee8e45","ls": ls})
 def contact(request):
     if request.method == "POST":
         form = ContactForm(request.POST)

@@ -1,13 +1,16 @@
 {% extends "../base.html" %}
+{% load crispy_forms_tags %}
 
 {% block title %}
 Register
 {% endblock %}
 
 {% block content %}
+    <h3>Resident Registration</h3>
+    <p>Full access after site admin approval</p>
     <form method="POST" action="">
         {% csrf_token %}
-        {{ form.as_p }}
+        {{ form|crispy }}
         <input class="show-image-button" type="submit" value="Register">
     </form>
 {% endblock %}
