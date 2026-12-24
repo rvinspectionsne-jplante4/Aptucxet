@@ -2,7 +2,7 @@ from django import forms
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
 from crispy_forms.helper import FormHelper
-from crispy_forms.layout import Layout, Submit
+from crispy_forms.layout import Layout, Submit, Field
 
 class BlogForm(forms.Form):
     title = forms.CharField(label='Title', max_length=50,
@@ -38,12 +38,11 @@ class ContactForm(forms.Form):
 #use crispy forms for register
 class UserRegisterForm(UserCreationForm):
     email = forms.EmailField()
-    phone_no = forms.CharField(max_length = 20, required=False)
     first_name = forms.CharField(max_length = 20)
     last_name = forms.CharField(max_length = 20)
     class Meta:
         model = User
-        fields = ['username', 'email', 'phone_no', 'password1', 'password2', 'first_name', 'last_name']
+        fields = ['username', 'email', 'password1', 'password2', 'first_name', 'last_name']
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -53,4 +52,15 @@ class UserRegisterForm(UserCreationForm):
         self.helper.form_class = 'form-horizontal'
         self.helper.label_class = 'col-sm-3'
         self.helper.field_class = 'col-sm-9'
+        self.fields['username'].help_text = None
+        self.fields['password1'].help_text = None
+        self.fields['password2'].help_text = None
+        self.helper.layout = Layout(
+            Field('username', wrapper_class='mb-2'),
+            Field("email",wrapper_class='mb-2'),
+            Field("password1",wrapper_class='mb-2'),
+            Field("password2",wrapper_class='mb-2'),
+            Field("first_name",wrapper_class='mb-2'),
+            Field("last_name",wrapper_class='mb-2'),
+        )
         self.helper.add_input(Submit('submit', 'Register', css_class='mt-4 btn-primary'))

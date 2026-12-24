@@ -197,3 +197,7 @@ body.active .wrapper .main-content {
     padding: 20px;
     font-size: clamp(1em, 3vw, 1.5rem);
 }
+/* no asterisk on requred form fields */
+.asteriskField {
+    display: none;
+}
