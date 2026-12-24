@@ -1,7 +1,8 @@
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
-
+from crispy_forms.helper import FormHelper
+from crispy_forms.layout import Layout, Submit
 
 class BlogForm(forms.Form):
     title = forms.CharField(label='Title', max_length=50,
@@ -34,6 +35,7 @@ class ContactForm(forms.Form):
             widget=forms.Textarea(
                 attrs={'class': 'contact-textarea', 'rows': 5, 'cols': 40, }))
 
+#use crispy forms for register
 class UserRegisterForm(UserCreationForm):
     email = forms.EmailField()
     phone_no = forms.CharField(max_length = 20, required=False)
@@ -42,3 +44,13 @@ class UserRegisterForm(UserCreationForm):
     class Meta:
         model = User
         fields = ['username', 'email', 'phone_no', 'password1', 'password2', 'first_name', 'last_name']
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.helper = FormHelper(self)
+
+        self.helper.form_method = 'POST'
+        self.helper.form_class = 'form-horizontal'
+        self.helper.label_class = 'col-sm-3'
+        self.helper.field_class = 'col-sm-9'
+        self.helper.add_input(Submit('submit', 'Register', css_class='mt-4 btn-primary'))
