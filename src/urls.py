@@ -10,6 +10,6 @@ urlpatterns = [
     path('submission/', views.submission, name='submissiom'),
     path('success/', views.success, name='success'),
     path('', include('django.contrib.auth.urls')),
-    path('register/', views.registerPage, name='register'),
-    path('login/', views.loginPage, name='login'),
+    path('register/', views.register_page, name='register'),
+    path('login/', views.login_page, name='login'),
 ]

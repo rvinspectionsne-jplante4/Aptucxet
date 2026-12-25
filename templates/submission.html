@@ -1,18 +1,17 @@
-
-{%  extends 'base.html' %}
+{% extends 'base.html' %}
 {% load static %}
 
 {% block title %}
     Aptucxet Blog Submission
 {% endblock %}
 
-{%  block content %}
+{% block content %}
     <h3 class="blog-title">Submit a Story</h3>
     <hr class="mt-1 mb--">
     <div class="text-center">
         <p class="contact-text-3 contact-text-font">
             Use this form to post a story to the Aptucxet blog page
-       </p>
+        </p>
     </div>
     <hr class="mt-1 mb-0">
 
@@ -29,26 +28,27 @@
             </div>
         </div>
         <div class="row">
-       <div class="col-6 mt-2 mb-2 contact-text-3">
+            <div class="col-6 mt-2 mb-2 contact-text-3">
                 Email :
                 {{ form.email }}
-         </div>
-        <div class="row">
-            <div class="col-6 mt-2 mb-2 contact-text-3">
-                Content:
-                {{ form.content }}
             </div>
-        </div>
-        <div class="row">
-            <div class="col-6 mt-2 mb-2 contact-text-3">
-                <label for="image-upload">Choose an image from your computer:</label>
-                {{ form.image }}
+            <div class="row">
+                <div class="col-6 mt-2 mb-2 contact-text-3">
+                    Content:
+                    {{ form.content }}
+                </div>
             </div>
-        </div>
-        <div class="text-center">
-            <button type="submit" name="save-submission"
-                    class="mb-4 btn btn-primary btn-lg shadow-lg contact-button">Submit
-            </button>
+            <div class="row">
+                <div class="col-6 mt-2 mb-2 contact-text-3">
+                    <label for="image-upload">Choose an image from your computer:</label>
+                    {{ form.image }}
+                </div>
+            </div>
+            <div class="text-center">
+                <button type="submit" name="save-submission"
+                        class="mb-4 btn btn-primary btn-lg shadow-lg contact-button">Submit
+                </button>
+            </div>
         </div>
     </form>
 {% endblock %}

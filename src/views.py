@@ -2,12 +2,10 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from django.shortcuts import render, redirect
 from django.core.mail import send_mail
-from django.template.backends import django
-
 from .models import BlogEntries
 from .forms import BlogForm, UserRegisterForm
 from .forms import ContactForm
-from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
+from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth import login, authenticate
 from django.contrib import messages
 
@@ -15,7 +13,7 @@ from django.contrib import messages
 def home(request):
     return render(request, "home.html")
 
-def registerPage(request):
+def register_page(request):
     if request.method == 'POST':
         form = UserRegisterForm(request.POST)
         if form.is_valid():
@@ -36,7 +34,7 @@ def registerPage(request):
     return render(request, 'registration/register.html',
                   {"gradient1": "#a73bf526", "gradient2": "#3b85f50d",'form': form, 'title':'register here'})
 
-def loginPage(request):
+def login_page(request):
     if request.method == "POST":
         form = AuthenticationForm(data=request.POST)
         if form.is_valid():
