@@ -13,8 +13,7 @@ from django.contrib import messages
 
 @login_required
 def home(request):
-    current_user = request.user
-    return render(request, "home.html", { "User": current_user })
+    return render(request, "home.html")
 
 def registerPage(request):
     if request.method == 'POST':

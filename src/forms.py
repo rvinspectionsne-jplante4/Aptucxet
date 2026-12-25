@@ -2,7 +2,8 @@ from django import forms
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
 from crispy_forms.helper import FormHelper
-from crispy_forms.layout import Layout, Submit, Field
+from crispy_forms.layout import Layout, Submit, Field, Row, Column
+
 
 class BlogForm(forms.Form):
     title = forms.CharField(label='Title', max_length=50,
@@ -53,14 +54,20 @@ class UserRegisterForm(UserCreationForm):
         self.helper.label_class = 'col-sm-3'
         self.helper.field_class = 'col-sm-9'
         self.fields['username'].help_text = None
-        self.fields['password1'].help_text = None
+        self.fields['password1'].help_text = 'At least 8 characters'
         self.fields['password2'].help_text = None
         self.helper.layout = Layout(
-            Field('username', wrapper_class='mb-2'),
-            Field("email",wrapper_class='mb-2'),
-            Field("password1",wrapper_class='mb-2'),
-            Field("password2",wrapper_class='mb-2'),
-            Field("first_name",wrapper_class='mb-2'),
-            Field("last_name",wrapper_class='mb-2'),
+            Row (
+                Column('username', css_class='form-group col-md-5 mb-2'),
+                Column("email", css_class='form-group col-md-5 mb-2')
+            ),
+            Row(
+         Column("password1",css_class='form-group col-md-5 mb-2'),
+                Column("password2",css_class='form-group col-md-5 mb-2'),
+            ),
+            Row(
+                Column("first_name",css_class='form-group col-md-5 mb-2'),
+                Column("last_name",css_class='form-group col-md-5 mb-2'),
+            )
         )
         self.helper.add_input(Submit('submit', 'Register', css_class='mt-4 btn-primary'))

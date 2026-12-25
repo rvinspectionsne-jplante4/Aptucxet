@@ -1,15 +1,19 @@
 {% extends "../base.html" %}
 {% load crispy_forms_tags %}
+{% load static %}
 
 {% block title %}
 Register
 {% endblock %}
 
+<body>
 {% block content %}
 
-    <h3>Resident Registration</h3>
-    <p>Full access after site admin approval</p>
-    {% csrf_token %}
-    {% crispy form %}
-
+    <div class="hero-background" style="background-image: url('{% static 'images/Bourne-Aptucxet_windmill_20pct.png' %}');">
+            <h3>Resident Registration</h3>
+            <p>Full access after site admin approval</p>
+            {% csrf_token %}
+            {% crispy form %}
+    </div>
 {% endblock %}
+</body>
