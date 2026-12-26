@@ -35,6 +35,8 @@
         <div class="profile">
             <img src="{% static 'images/sign.jpg' %}" alt="profile picture">
             <h3>Aptucxet Village</h3>
+            <p>{{ wx }}</p>
+            <p>{{ temp }}&deg;F</p>
         </div>
         <div>
             <ul>
@@ -50,8 +52,13 @@
                     <span class="icon"><i class="fa-regular fa-envelope"></i></span>
                     <span class="item">Contact</span>
                 </a></li>
-                {% if user.is_staff or request.user|has_group:"Residents"  %}
-                    <li><a href="/submission">
+                {% if user.is_staff or request.user|has_group:"Residents" %}
+                    <li><a href="/submission" aria-disabled="false">
+                        <span class="icon"><i class="fa-regular fa-square-caret-up"></i></span>
+                        <span class="item">Submit</span>
+                    </a></li>
+                {% else %}
+                    <li><a role="link" class="disabled-link">
                         <span class="icon"><i class="fa-regular fa-square-caret-up"></i></span>
                         <span class="item">Submit</span>
                     </a></li>
@@ -60,6 +67,12 @@
                     <span class="icon"><i class="fa-solid fa-user-lock"></i></span>
                     <span class="item">Register</span>
                 </a></li>
+                <form action="{% url 'logout' %}" method="post" style="display: inline;">
+                    {% csrf_token %}
+                    <button class="btn btn-link nav-link"
+                            style="color: white; text-decoration: underline"
+                            type="submit">Log out</button>
+                </form>
             </ul>
         </div>
     </div>
@@ -87,7 +100,6 @@
     <a href="/submission">Submit</a>
 </div>
 -->
-
 
 
 <!-- js for the menu button -->

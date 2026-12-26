@@ -203,3 +203,8 @@ body.active .wrapper .main-content {
     background-attachment: fixed;
     justify-content: center;
 }
+.disabled-link {
+  color: gray;
+  cursor: not-allowed;
+  text-decoration: none;
+}

@@ -1,3 +1,4 @@
+import requests
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from django.shortcuts import render, redirect
@@ -6,12 +7,18 @@ from .models import BlogEntries
 from .forms import BlogForm, UserRegisterForm
 from .forms import ContactForm
 from django.contrib.auth.forms import AuthenticationForm
-from django.contrib.auth import login, authenticate
+from django.contrib.auth import login, authenticate, logout
 from django.contrib import messages
+
+from .weather import fetch_weather
+
 
 @login_required
 def home(request):
-    return render(request, "home.html")
+    wx_data = fetch_weather("02532")
+    desc = wx_data['weather'][0]['description']
+    temp = round(((wx_data['main']['temp'] - 273.15)*9/5)+32,)
+    return render(request, "home.html", {"wx":desc,"temp": temp})
 
 def register_page(request):
     if request.method == 'POST':
@@ -22,7 +29,7 @@ def register_page(request):
             email = form.cleaned_data.get('email')
             messages.success(request, f'Your account has been created ! You are now able to log in')
             send_mail('New Aptucxet User ',
-                       username,
+                      username,
                        email,
                       ['rvinspectionsne@gmail.com'],
                        fail_silently=False,
@@ -92,6 +99,7 @@ def contact(request):
                                     {"form": form,
                                      "gradient1": "#5798c9ad", "gradient2": "#3b41f521"})
 
+
 def submission(request):
     if request.method == "POST":
         print("in views.submission")
@@ -130,6 +138,10 @@ def submission(request):
     return render(request, "submission.html",
                       {"form": form,
                        "gradient1": "#00000069", "gradient2": "#0000001a"})
+
+def logout_page(request):
+    logout(request)
+    return redirect('home')
 
 def success(request):
     return render(request, "success.html",
