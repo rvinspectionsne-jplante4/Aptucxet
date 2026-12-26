@@ -6,6 +6,7 @@
 
 {% block content %}
     <h3>User Login</h3>
+    <p>or go to <a href="{% url 'register' %}">Register</a> if you are new here</p>
     <form class="form-with-validation" action="" method="POST">
         {% csrf_token %}
         {{ form.as_p }}
