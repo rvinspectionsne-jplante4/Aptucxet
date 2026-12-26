@@ -58,6 +58,7 @@ ROOT_URLCONF = 'aptucxet.urls'
 LOGIN_REDIRECT_URL = 'home'
 LOGIN_URL = 'login'
 SESSION_EXPIRE_AT_BROWSER_CLOSE = True
+LOGOUT_REDIRECT_URL = "home"
 
 TEMPLATES = [
     {
