@@ -9,15 +9,17 @@ from .forms import ContactForm
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth import login, authenticate, logout
 from django.contrib import messages
-
 from .weather import fetch_weather
 
-
-@login_required
-def home(request):
+def weather():
     wx_data = fetch_weather("02532")
     desc = wx_data['weather'][0]['description']
     temp = round(((wx_data['main']['temp'] - 273.15)*9/5)+32,)
+    return(desc, temp)
+
+@login_required
+def home(request):
+    desc,temp = weather()
     return render(request, "home.html", {"wx":desc,"temp": temp})
 
 def register_page(request):
@@ -38,8 +40,12 @@ def register_page(request):
     else:
         form = UserRegisterForm()
 
+    desc,temp = weather()
     return render(request, 'registration/register.html',
-                  {"gradient1": "#a73bf526", "gradient2": "#3b85f50d",'form': form, 'title':'register here'})
+                  {"gradient1": "#a73bf526", "gradient2": "#3b85f50d",
+                   'form': form,
+                   'title':'register here',
+                   "wx":desc,"temp": temp})
 
 def login_page(request):
     if request.method == "POST":
@@ -68,12 +74,16 @@ def login_page(request):
     else:
         form = AuthenticationForm()
 
-    return render(request, "registration/login.html", {"form": form})
+    desc,temp = weather()
+    return render(request, "registration/login.html", {"form": form, "wx":desc,"temp": temp})
 
 def blog(request):
     ls = BlogEntries.objects.all()
+    desc,temp = weather()
     return render(request, "blog.html",
-                  {"gradient1": "#f9ee8e00", "gradient2": "#f9ee8e45","ls": ls})
+                  {"gradient1": "#f9ee8e00", "gradient2": "#f9ee8e45",
+                   "ls": ls,
+                   "wx":desc,"temp": temp})
 def contact(request):
     if request.method == "POST":
         form = ContactForm(request.POST)
@@ -91,16 +101,22 @@ def contact(request):
                       ['rvinspectionsne@gmail.com'],
                       fail_silently=False,
                       )
+            desc, temp = weather()
             return render(request, "success.html",
-                          {"gradient1": "#00000069", "gradient2": "#0000001a","from": "contact"})
+                          {"gradient1": "#00000069", "gradient2": "#0000001a",
+                           "from": "contact",
+                           "wx":desc,"temp": temp})
 
     form = ContactForm()
+    desc,temp = weather()
     return render(request, "contact.html",
                                     {"form": form,
-                                     "gradient1": "#5798c9ad", "gradient2": "#3b41f521"})
+                                     "gradient1": "#5798c9ad", "gradient2": "#3b41f521",
+                                     "wx":desc,"temp": temp})
 
 
 def submission(request):
+    desc,temp = weather()
     if request.method == "POST":
         print("in views.submission")
         form = BlogForm(request.POST, request.FILES)
@@ -132,17 +148,22 @@ def submission(request):
             c.save()
             print("database entry made")
             return render(request, "success.html",
-                {"gradient1": "#00000069", "gradient2": "#0000001a","from": "submission"})
+                {"gradient1": "#00000069", "gradient2": "#0000001a",
+                 "from": "submission",
+                 "wx":desc,"temp": temp})
 
     form = BlogForm()
     return render(request, "submission.html",
                       {"form": form,
-                       "gradient1": "#00000069", "gradient2": "#0000001a"})
+                       "gradient1": "#00000069", "gradient2": "#0000001a",
+                       "wx":desc,"temp": temp})
 
 def logout_page(request):
     logout(request)
     return redirect('home')
 
 def success(request):
+    desc,temp = weather()
     return render(request, "success.html",
-                  {"gradient1": "#5798c9ad", "gradient2": "#3b41f521"})
+                  {"gradient1": "#5798c9ad", "gradient2": "#3b41f521",
+                   "wx":desc,"temp": temp})
