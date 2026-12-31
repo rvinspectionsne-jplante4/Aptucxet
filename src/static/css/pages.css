@@ -56,7 +56,11 @@
     font-size: clamp(.8rem, 3vw, 1.5rem);
     color: rgb(47 89 114 / 0.67);
 }
-
+.t_col_contents {
+    font-family: "Roboto Medium", serif;
+    font-size: clamp(.8rem, 3vw, 1.5rem);
+    color: rgb(52 83 36 / 0.67);
+}
 .col1_contents {
     font-size: clamp(1rem, 2vw, 1rem);
     color: black;
