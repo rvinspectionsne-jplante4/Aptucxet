@@ -117,7 +117,7 @@ def trustees(request):
     desc, temp = weather()
     ls = TrusteesEntries.objects.all()
     return render(request, "trustees.html",
-                      {"gradient1": "#00000069", "gradient2": "#0000001a",
+                      {"gradient1": "#f9ee8e00", "gradient2": "#f9ee8e45",
                        "ls": ls,
                        "wx":desc,"temp": temp})
 
