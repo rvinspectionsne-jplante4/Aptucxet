@@ -63,6 +63,10 @@
                         <span class="item">Submit</span>
                     </a></li>
                 {% endif %}
+                <li><a href="/trustees/">
+                    <span class="icon"><i class="fa-solid fa-paperclip"></i></span>
+                    <span class="item">Notices</span>
+                </a></li>
                 <li><a href="/register">
                     <span class="icon"><i class="fa-solid fa-user-lock"></i></span>
                     <span class="item">Register</span>
@@ -71,7 +75,8 @@
                     {% csrf_token %}
                     <button class="btn btn-link nav-link"
                             style="color: white; text-decoration: underline"
-                            type="submit">Log out</button>
+                            type="submit">Log out
+                    </button>
                 </form>
             </ul>
         </div>

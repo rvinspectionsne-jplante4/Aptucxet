@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load group_tags %}
+
+{% block title %}
+    Trustees Page
+{% endblock %}
+
+{% block content %}
+
+    <div class="row justify-content-center">
+        <h2 class="blue-text">Trustees Notices</h2>
+        <hr class="mt-0 mb-2 title-line">
+        <div style="background-image: image({% static 'images/Bourne-Aptucxet_windmill.jpg' %})" class="container">
+            {% for items in ls %}
+                <p class="blog-title">{{ items.t_title }}</p>
+                <div class="row">
+                    <div class="col-md-4 col-head">
+                        <p>Date</p>
+                        <p class="col1_contents">{{ items.t_created }}</p>
+                    </div>
+                    <div class="col-md-4 col-head">
+                        <p>Notice</p>
+                        <p class="col_contents">{{ items.t_content }}</p>
+                    </div>
+                </div>
+                <hr class="mt-4 mb-2 title-line">
+            {% endfor %}
+            <div class="text-right">
+                {% if user.is_staff or request.user|has_group:"Trustees" %}
+                    <a href="{% url 'trustees_notice' %}">New Notice</a>
+                {% endif %}
+            </div>
+        </div>
+
+{% endblock %}

@@ -22,6 +22,19 @@ class BlogForm(forms.Form):
     image = forms.ImageField(label='Image', required=False,
                 widget=forms.ClearableFileInput(attrs={'class': 'form-control','rows':1,'cols':60}))
 
+class TrusteeForm(forms.Form):
+    title = forms.CharField(label='Title', max_length=50,
+                widget=forms.Textarea(
+                    attrs={ 'class':'contact-textarea', 'cols': 20, 'rows':1}))
+    content = forms.CharField(
+                widget=forms.Textarea(
+                    attrs={'class':'contact-textarea','rows': 10, 'cols': 50, }),
+                    max_length=500)
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.helper = FormHelper(self)
+        self.helper.add_input(Submit('submit', 'Add', css_class='mt-4 btn-primary'))
+
 class ContactForm(forms.Form):
     name = forms.CharField(label='Name', max_length=20,
             widget=forms.Textarea(

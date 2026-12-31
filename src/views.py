@@ -1,11 +1,15 @@
+from selectors import SelectSelector
+
 import requests
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from django.shortcuts import render, redirect
 from django.core.mail import send_mail
 from .models import BlogEntries
+from .models import TrusteesEntries
 from .forms import BlogForm, UserRegisterForm
 from .forms import ContactForm
+from .forms import TrusteeForm
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth import login, authenticate, logout
 from django.contrib import messages
@@ -84,7 +88,41 @@ def blog(request):
                   {"gradient1": "#f9ee8e00", "gradient2": "#f9ee8e45",
                    "ls": ls,
                    "wx":desc,"temp": temp})
+
+def notice(request):
+    desc,temp = weather()
+    if request.method == "POST":
+        form = TrusteeForm(request.POST)
+        # print(request.POST)
+        if form.is_valid():
+            # create an email
+            title = form.cleaned_data['title']
+            content = form.cleaned_data['content']
+            c = TrusteesEntries.objects.create(t_title=title, t_content=content)
+            c.save()
+            ls = TrusteesEntries.objects.all()
+            return render(request, "trustees.html",
+                      {"gradient1": "#00000069", "gradient2": "#0000001a",
+                       "ls": ls,
+                       "wx": desc, "temp": temp})
+
+    form = TrusteeForm()
+    return render(request, "notice.html",
+                  {"form": form,
+                   "gradient1": "#00000069", "gradient2": "#0000001a",
+                   "wx": desc, "temp": temp})
+
+
+def trustees(request):
+    desc, temp = weather()
+    ls = TrusteesEntries.objects.all()
+    return render(request, "trustees.html",
+                      {"gradient1": "#00000069", "gradient2": "#0000001a",
+                       "ls": ls,
+                       "wx":desc,"temp": temp})
+
 def contact(request):
+    desc,temp = weather()
     if request.method == "POST":
         form = ContactForm(request.POST)
         # print(request.POST)
@@ -101,14 +139,12 @@ def contact(request):
                       ['rvinspectionsne@gmail.com'],
                       fail_silently=False,
                       )
-            desc, temp = weather()
             return render(request, "success.html",
                           {"gradient1": "#00000069", "gradient2": "#0000001a",
                            "from": "contact",
                            "wx":desc,"temp": temp})
 
     form = ContactForm()
-    desc,temp = weather()
     return render(request, "contact.html",
                                     {"form": form,
                                      "gradient1": "#5798c9ad", "gradient2": "#3b41f521",
