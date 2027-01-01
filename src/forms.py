@@ -33,7 +33,13 @@ class TrusteeForm(forms.Form):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.helper = FormHelper(self)
-        self.helper.add_input(Submit('submit', 'Add', css_class='mt-4 btn-primary'))
+        self.helper.add_input(Submit('submit', 'Submit', css_class='mt-4 btn-primary'))
+        self.helper.layout = Layout(
+     Row (
+         Column('title', css_class='form-group col-md-5 mb-2'),
+                Column("content", css_class='form-group col-md-5 mb-2')
+            )
+        )
 
 class ContactForm(forms.Form):
     name = forms.CharField(label='Name', max_length=20,
@@ -70,8 +76,8 @@ class UserRegisterForm(UserCreationForm):
         self.fields['password1'].help_text = 'At least 8 characters'
         self.fields['password2'].help_text = None
         self.helper.layout = Layout(
-            Row (
-                Column('username', css_class='form-group col-md-5 mb-2'),
+     Row (
+         Column('username', css_class='form-group col-md-5 mb-2'),
                 Column("email", css_class='form-group col-md-5 mb-2')
             ),
             Row(
@@ -79,7 +85,7 @@ class UserRegisterForm(UserCreationForm):
                 Column("password2",css_class='form-group col-md-5 mb-2'),
             ),
             Row(
-                Column("first_name",css_class='form-group col-md-5 mb-2'),
+         Column("first_name",css_class='form-group col-md-5 mb-2'),
                 Column("last_name",css_class='form-group col-md-5 mb-2'),
             )
         )
